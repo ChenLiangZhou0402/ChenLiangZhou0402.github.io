@@ -1,104 +1,274 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Liangzhou Chen's research on multi-label feature selection, with journal papers, source code, and links to the research group.">
   <title lang="zh-CN">个人主页</title>
+  <meta name="description" content="陈亮洲（Liangzhou Chen），湖南大学数学学院博士研究生。研究方向包括多标签学习、特征选择和多粒度语义建模。">
   <style>
     :root {
-      color-scheme: light;
-      --ink: #142c35;
-      --muted: #465f65;
-      --accent: #096250;
-      --rule: #cdd9d7;
-      --serif: "STIX Two Text", Cambria, "Times New Roman", serif;
-      font: 100%/1.6 "Source Sans 3", "Segoe UI", Arial, sans-serif;
+      --ink: #11213c;
+      --muted: #4b6078;
+      --blue: #194ec4;
+      --rule: #dfe7f1;
+      --sidebar: clamp(17.5rem, 23vw, 20rem);
+      font: 100%/1.65 Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       color: var(--ink);
-      background: #fbfdfc;
+      background: white;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; }
-    main, nav { max-width: 60rem; margin: 0 auto; padding-inline: clamp(1.2rem, 5vw, 4rem); }
-    nav { display: flex; flex-wrap: wrap; gap: .45rem 1.5rem; padding-block: 1.3rem; }
-    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .21em; }
-    a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    nav a { font-size: .95rem; }
-    nav a:last-child { margin-left: auto; }
-    header { border-bottom: 1px solid var(--rule); border-top: 1px solid var(--rule); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
-    h1 { margin: 0 0 .65rem; font-size: 1.2rem; font-weight: 600; color: var(--accent); }
-    .name, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; }
-    header p { max-width: 42rem; font-size: 1.2rem; margin: 1.15rem 0 0; color: var(--muted); }
-    .name { font-size: clamp(3.25rem, 9vw, 5.8rem); line-height: 1.04; letter-spacing: -.04em; color: var(--ink); }
-    section { padding-block: 2.3rem; scroll-margin-top: 1.3rem; }
-    h2 { font-size: 2rem; line-height: 1.2; }
-    article { display: grid; grid-template-columns: minmax(8.8rem, 1fr) minmax(0, 3.5fr); gap: 1.6rem; padding-block: 1.65rem; }
-    article + article { border-top: 1px solid var(--rule); }
-    .journal { margin: 0; font-weight: 650; font-size: .98rem; }
-    .issue { margin: .3rem 0 0; font-size: .94rem; color: var(--muted); }
-    h3 { font-size: clamp(1.4rem, 3.8vw, 1.75rem); line-height: 1.2; }
+    body, h1, h2, h3, p, ol { margin: 0; }
+    a, button { color: var(--blue); text-underline-offset: .23em; }
+    a { text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: 0; padding: 0; background: none; }
+    a:hover, button:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    aside {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sidebar);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      color: #fff;
+      background: linear-gradient(165deg, #40537e, #243454 50%, #101a30);
+    }
+    aside a { color: inherit; }
+    .identity { text-align: center; padding: clamp(3rem, 9vh, 6.5rem) 1rem 2.7rem; }
+    .name { font-size: 2.35rem; font-weight: 650; line-height: 1.3; letter-spacing: .1em; }
+    .roman-name { font-size: 1.18rem; margin: .45rem 0 1.35rem; letter-spacing: .04em; }
+    .affiliation { font-size: .98rem; color: #e3eaf6; text-wrap: balance; }
+    nav { border-top: 1px solid #ffffff18; }
+    nav a {
+      display: block;
+      padding: .85rem 1.9rem;
+      border-bottom: 1px solid #ffffff18;
+      color: #e5ebf6;
+      font-weight: 500;
+    }
+    nav a:hover, nav a[aria-current] { background: #ffffff20; color: white; text-decoration: none; }
+    nav a[aria-current] { box-shadow: inset .24rem 0 #a9c6ff; }
+    .contact { margin-top: auto; padding: 2.5rem 1.9rem 2.4rem; }
+    .contact a { display: block; width: fit-content; color: #eef3ff; }
+    .contact p { font-size: .86rem; color: #bdcde6; margin-bottom: .4rem; }
+    .contact a + a { margin-top: .45rem; }
+    main { margin-left: var(--sidebar); padding: 0 clamp(2.3rem, 5vw, 5rem) 3.6rem; }
+    main > * { max-width: 61rem; margin-inline: auto; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    h1 { font-size: 2rem; line-height: 1.3; }
+    .languages { display: flex; align-items: center; gap: .85rem; font-size: .94rem; }
+    .languages a + a { padding-left: .85rem; border-left: 1px solid var(--rule); }
+    .languages a[aria-current] { color: var(--ink); font-weight: 650; }
+    #about { padding-top: 3.3rem; }
+    #about p { line-height: 1.95; margin-top: 1.2rem; font-size: 1.06rem; }
+    section + section { margin-top: 2.15rem; scroll-margin-top: 1.5rem; }
+    h2 { font-size: 1.42rem; line-height: 1.4; }
+    h2, header { padding-bottom: .8rem; border-bottom: 1px solid var(--rule); }
+    section:target > h2 { color: var(--blue); border-color: #a9bfe9; }
+    .education { list-style: none; padding: 0; margin-top: 1.1rem; }
+    .education li { display: grid; grid-template-columns: 9.2rem 8.6rem 1fr; padding: .43rem 0; }
+    .education strong { font-weight: 600; }
+    .years { font-variant-numeric: tabular-nums; color: var(--muted); }
+    .advisor { display: inline-block; margin-left: 1.25rem; color: var(--muted); font-size: .94rem; }
+    .paper { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); padding-top: 1.45rem; }
+    .paper + .paper { margin-top: 1.3rem; border-top: 1px solid #eaf0f6; }
+    .year { border-left: .23rem solid #235ee2; padding-left: .65rem; align-self: start; font-weight: 700; line-height: 1.3; font-size: 1.12rem; }
+    h3 { font-size: 1.14rem; line-height: 1.45; font-weight: 650; }
     h3 a { color: var(--ink); }
-    .authors { margin: .6rem 0 .4rem; }
-    .source { font-size: .95rem; }
-    #publications { padding-bottom: .65rem; }
-    #group { border-top: 1px solid var(--rule); padding-bottom: 3.5rem; }
-    #group p { max-width: 43rem; margin: .85rem 0 0; }
-    @media (max-width: 38rem) {
-      article { grid-template-columns: 1fr; gap: .6rem; }
-      .journal, .issue { display: inline; }
-      .issue { margin-left: .35rem; }
+    .authors { margin-top: .28rem; color: var(--muted); }
+    .authors strong { color: var(--ink); font-weight: 600; }
+    .venue { font-size: .98rem; }
+    cite { font-style: normal; color: #006f58; font-weight: 650; }
+    .resources { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; align-items: baseline; font-size: .93rem; margin-top: .42rem; }
+    .online { color: var(--muted); font-size: .87rem; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; padding: 1rem; background: #f2f6fb; }
+    #group p { margin-top: 1rem; }
+    #group a, .advisor a { white-space: nowrap; text-decoration: underline; text-decoration-color: #a9bfe9; }
+    @media (max-width: 75rem) {
+      .advisor { display: block; margin: .15rem 0 0; }
+      .education li { grid-template-columns: 8rem 8rem 1fr; }
+    }
+    @media (max-width: 56rem) {
+      aside { position: static; width: 100%; }
+      .identity { padding: 2rem 1rem 0; }
+      .name { font-size: 1.95rem; }
+      .roman-name { margin: .2rem 0 .75rem; font-size: 1.05rem; }
+      :lang(zh-CN).affiliation br { display: none; }
+      :lang(zh-CN).affiliation br + span::before { content: " · "; }
+      .contact { padding: .7rem 1rem 1.5rem; display: flex; justify-content: center; gap: 1.3rem; }
+      .contact a + a { margin: 0; }
+      .contact p { display: none; }
+      nav { display: flex; order: 1; justify-content: center; flex-wrap: wrap; }
+      nav a { border: 0; padding: .75rem .85rem; font-size: .94rem; }
+      nav a[aria-current] { box-shadow: inset 0 -.18rem #a9c6ff; }
+      main { margin: 0; padding: 0 clamp(1.2rem, 5vw, 2.5rem) 2.5rem; }
+      #about { padding-top: 1.7rem; }
+      #about p { font-size: 1rem; line-height: 1.8; }
+      h1 { font-size: 1.65rem; }
+    }
+    @media (max-width: 40rem) {
+      nav a { padding: .75rem .53rem; font-size: .9rem; }
+      .education li { grid-template-columns: 7.5rem 1fr; gap: .12rem .5rem; }
+      .education .school { grid-column: 2; font-size: .94rem; color: var(--muted); }
+      .paper { grid-template-columns: 1fr; gap: .65rem; }
+      .resources a, .resources button { padding-block: .2rem; }
+      .online { flex-basis: 100%; }
+      h3 { font-size: 1.09rem; }
     }
     @media print {
-      :root { background: white; }
-      nav { display: none; }
-      header, section { padding-block: 1rem; }
-      .name { font-size: 3rem; }
-      article { break-inside: avoid; }
+      aside { position: static; color: var(--ink); background: none; width: 100%; }
+      .identity, .contact { padding: 0; text-align: left; }
+      nav, .languages, .contact p, .resources button { display: none; }
+      .contact a, .affiliation { display: inline; margin-right: 1rem; color: inherit; }
+      main { margin: 0; padding: 0; }
+      #about { padding-top: 1rem; }
+      article, .education { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
-  <nav aria-label="Main navigation">
-    <a href="#publications">Publications</a>
-    <a href="#group">Research group</a>
-    <a href="https://github.com/ChenLiangZhou0402" rel="me">GitHub profile</a>
-  </nav>
+  <aside>
+    <div class="identity">
+      <p class="name" lang="zh-CN">陈亮洲</p>
+      <p class="roman-name" lang="en">Liangzhou Chen</p>
+      <p class="affiliation"><span data-en="PhD student">博士研究生</span><br><span data-en="School of Mathematics, Hunan University">湖南大学数学学院</span></p>
+    </div>
+    <nav aria-label="Sections">
+      <a href="#about" data-en="About" aria-current="location">个人主页</a>
+      <a href="#education" data-en="Education">学习经历</a>
+      <a href="#publications" data-en="Publications">发表论文</a>
+      <a href="#group" data-en="Group">导师与团队</a>
+    </nav>
+    <div class="contact">
+      <p data-en="Contact">联系方式</p>
+      <a href="mailto:clz@hnu.edu.cn">clz@hnu.edu.cn</a>
+      <a href="https://github.com/ChenLiangZhou0402" rel="me">GitHub</a>
+    </div>
+  </aside>
   <main>
-    <header>
-      <h1 lang="zh-CN">个人主页</h1>
-      <p class="name">Liangzhou Chen</p>
-      <p>I study multi-label learning. My work asks how relationships among labels can help us select the most informative features.</p>
-    </header>
-    <section id="publications" aria-labelledby="pub-heading">
-      <h2 id="pub-heading">Publications</h2>
-      <article aria-labelledby="cle-title">
-        <div>
-          <p class="journal">Pattern Recognition</p>
-          <p class="issue">March 2027 issue<br>Vol. 183, Part A · 114879</p>
+    <section id="about" aria-labelledby="site-title">
+      <header>
+        <h1 id="site-title" data-en="About me">个人主页</h1>
+        <div class="languages" aria-label="Language">
+          <a href="?lang=zh" lang="zh-CN" hreflang="zh-CN">中文</a>
+          <a href="?lang=en" lang="en" hreflang="en">English</a>
         </div>
+      </header>
+      <p data-en="I study feature selection for multi-label learning. Two labels may be related only in certain groups of samples, and features that help identify rare labels are easy to overlook. I use fuzzy rough sets to model local relationships between labels and contrastive label enhancement to address label imbalance. I am now exploring how granular computing can capture label semantics at different levels of detail for multi-label contrastive learning.">我研究多标签学习中的特征选择。同一对标签可能只在部分样本中相关，而有助于识别低频标签的特征往往容易被忽略。我用模糊粗糙集刻画标签间的局部语义关系，并通过对比式标签增强缓解标签分布不均衡的影响。目前，我正探索如何用粒计算描述不同层次的标签语义，并将其用于多标签对比学习。</p>
+    </section>
+    <section id="education" aria-labelledby="education-heading">
+      <h2 id="education-heading" data-en="Education">学习经历</h2>
+      <ol class="education">
+        <li>
+          <span class="years" data-en="2024–present">2024 年至今</span>
+          <strong data-en="PhD student">博士研究生</strong>
+          <span class="school" data-en="School of Mathematics, Hunan University">湖南大学数学学院</span>
+        </li>
+        <li>
+          <span class="years">2023–2024</span>
+          <strong data-en="Master’s student">硕士研究生</strong>
+          <span class="school" data-en="School of Mathematics, Hunan University">湖南大学数学学院</span>
+        </li>
+        <li>
+          <span class="years">2019–2023</span>
+          <strong data-en="Undergraduate">本科</strong>
+          <span class="school"><span data-en="School of Mathematics, Hunan University">湖南大学数学学院</span><span class="advisor"><span data-en="Thesis advisor">毕业设计导师</span> <a href="https://grzy.hnu.edu.cn/site/index/caimingjie" data-en="Prof. Mingjie Cai">蔡明杰教授</a></span></span>
+        </li>
+      </ol>
+    </section>
+    <section id="publications" aria-labelledby="publications-heading">
+      <h2 id="publications-heading" data-en="Publications">发表论文</h2>
+      <article class="paper" aria-labelledby="cle-title">
+        <span class="year">2027</span>
         <div>
-          <h3 id="cle-title"><a href="https://doi.org/10.1016/j.patcog.2026.114879">Contrastive label enhancement-based multi-label feature selection</a></h3>
-          <p class="authors"><strong>Liangzhou Chen</strong>, Mingjie Cai, and Chaoqun Huang</p>
-          <a class="source" href="https://github.com/ChenLiangZhou0402/CLE-LSMLFS">CLE-LSMLFS source code</a>
+          <h3 id="cle-title" lang="en"><a href="https://doi.org/10.1016/j.patcog.2026.114879">Contrastive label enhancement-based multi-label feature selection</a></h3>
+          <p class="authors" lang="en"><strong>Liangzhou Chen</strong>, Mingjie Cai, Chaoqun Huang</p>
+          <p class="venue" lang="en"><cite>Pattern Recognition</cite> 183, Part A (2027), 114879</p>
+          <div class="resources">
+            <a href="https://doi.org/10.1016/j.patcog.2026.114879">DOI</a>
+            <a href="https://github.com/ChenLiangZhou0402/CLE-LSMLFS" data-en="Code">代码</a>
+            <button type="button" data-en="Copy BibTeX" aria-live="polite">复制 BibTeX</button>
+            <span class="online"><span data-en="Online">在线发表</span> <time datetime="2026-09-09">2026-09-09</time></span>
+          </div>
+          <pre hidden tabindex="0" lang="en">@article{chen2027contrastive,
+  author  = {Chen, Liangzhou and Cai, Mingjie and Huang, Chaoqun},
+  title   = {Contrastive label enhancement-based multi-label feature selection},
+  journal = {Pattern Recognition},
+  volume  = {183},
+  pages   = {114879},
+  year    = {2027},
+  doi     = {10.1016/j.patcog.2026.114879}
+}</pre>
         </div>
       </article>
-      <article aria-labelledby="hsr-title">
+      <article class="paper" aria-labelledby="hsr-title">
+        <span class="year">2025</span>
         <div>
-          <p class="journal">Fuzzy Sets and Systems</p>
-          <p class="issue">June 2025 issue<br>Vol. 510 · 109368</p>
-        </div>
-        <div>
-          <h3 id="hsr-title"><a href="https://doi.org/10.1016/j.fss.2025.109368">Multi-label feature selection with high-level semantic label relationships based on fuzzy rough sets</a></h3>
-          <p class="authors"><strong>Liangzhou Chen</strong>, Mingjie Cai, and Qingguo Li</p>
-          <a class="source" href="https://github.com/ChenLiangZhou0402/HSR-MLFS">HSR-MLFS source code</a>
+          <h3 id="hsr-title" lang="en"><a href="https://doi.org/10.1016/j.fss.2025.109368">Multi-label feature selection with high-level semantic label relationships based on fuzzy rough sets</a></h3>
+          <p class="authors" lang="en"><strong>Liangzhou Chen</strong>, Mingjie Cai, Qingguo Li</p>
+          <p class="venue" lang="en"><cite>Fuzzy Sets and Systems</cite> 510 (2025), 109368</p>
+          <div class="resources">
+            <a href="https://doi.org/10.1016/j.fss.2025.109368">DOI</a>
+            <a href="https://github.com/ChenLiangZhou0402/HSR-MLFS" data-en="Code">代码</a>
+            <button type="button" data-en="Copy BibTeX" aria-live="polite">复制 BibTeX</button>
+            <span class="online"><span data-en="Online">在线发表</span> <time datetime="2025-03-12">2025-03-12</time></span>
+          </div>
+          <pre hidden tabindex="0" lang="en">@article{chen2025multi,
+  author  = {Chen, Liangzhou and Cai, Mingjie and Li, Qingguo},
+  title   = {Multi-label feature selection with high-level semantic label relationships based on fuzzy rough sets},
+  journal = {Fuzzy Sets and Systems},
+  volume  = {510},
+  pages   = {109368},
+  year    = {2025},
+  doi     = {10.1016/j.fss.2025.109368}
+}</pre>
         </div>
       </article>
     </section>
     <section id="group" aria-labelledby="group-heading">
-      <h2 id="group-heading">Advisor &amp; research group</h2>
-      <p>I am grateful to my advisor, <a href="https://grzy.hnu.edu.cn/site/index/caimingjie">Mingjie Cai <span lang="zh-CN">（蔡明杰）</span></a> at Hunan University, for his guidance throughout my research. Our team shares its <a href="https://hnu-mingjiecai.github.io/">open-source research code on the ISGroup website</a>.</p>
+      <h2 id="group-heading" data-en="Advisor and research group">导师与团队</h2>
+      <p><span data-en="I am grateful to my advisor, ">感谢导师</span><a href="https://grzy.hnu.edu.cn/site/index/caimingjie" data-en="Prof. Mingjie Cai">蔡明杰教授</a><span data-en=", for his guidance throughout my research. Our group shares its publications and open-source code on the ">一直以来的指导与支持。更多团队论文与开源代码请访问</span><a href="https://hnu-mingjiecai.github.io/" data-en="ISGroup website"> ISGroup 团队主页</a><span data-en=".">。</span></p>
     </section>
   </main>
+  <script>
+    const english = new URLSearchParams(location.search).get("lang") === "en";
+    if (english) {
+      document.documentElement.lang = "en";
+      for (const element of document.querySelectorAll("[data-en]")) {
+        element.textContent = element.dataset.en;
+      }
+    }
+    const language = english ? "en" : "zh-CN";
+    document.querySelector('.languages a[lang="' + language + '"]').setAttribute("aria-current", "page");
+
+    function updateNavigation() {
+      for (const link of document.querySelectorAll("nav a")) {
+        if (link.hash === (location.hash || "#about")) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      }
+    }
+    updateNavigation();
+    window.addEventListener("hashchange", updateNavigation);
+
+    for (const button of document.querySelectorAll(".resources button")) {
+      const citation = button.closest("article").querySelector("pre");
+      const label = button.textContent;
+      let reset;
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(citation.textContent);
+          button.textContent = english ? "Copied" : "已复制";
+          clearTimeout(reset);
+          reset = setTimeout(() => { button.textContent = label; }, 1800);
+        } catch {
+          citation.hidden = !citation.hidden;
+          button.textContent = citation.hidden ? label : (english ? "Hide BibTeX" : "收起 BibTeX");
+        }
+      });
+    }
+  </script>
 </body>
 </html>
