@@ -1,6 +1,6 @@
-# Liangzhou Chen
+# [个人主页](https://chenliangzhou0402.github.io/)
 
-**[Academic homepage](https://chenliangzhou0402.github.io/)** · [GitHub profile](https://github.com/ChenLiangZhou0402)
+**Liangzhou Chen** · [GitHub profile](https://github.com/ChenLiangZhou0402)
 
 I study multi-label learning. My work asks how relationships among labels can help us select the most informative features.
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Liangzhou Chen's research on multi-label feature selection, with journal papers, source code, and links to the research group.">
-  <title>Liangzhou Chen · Research</title>
+  <title lang="zh-CN">个人主页</title>
   <style>
     :root {
       color-scheme: light;
@@ -27,9 +27,10 @@
     nav a { font-size: .95rem; }
     nav a:last-child { margin-left: auto; }
     header { border-bottom: 1px solid var(--rule); border-top: 1px solid var(--rule); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
-    h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; }
-    h1 { font-size: clamp(3.25rem, 9vw, 5.8rem); line-height: 1.04; letter-spacing: -.04em; }
+    h1 { margin: 0 0 .65rem; font-size: 1.2rem; font-weight: 600; color: var(--accent); }
+    .name, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; }
     header p { max-width: 42rem; font-size: 1.2rem; margin: 1.15rem 0 0; color: var(--muted); }
+    .name { font-size: clamp(3.25rem, 9vw, 5.8rem); line-height: 1.04; letter-spacing: -.04em; color: var(--ink); }
     section { padding-block: 2.3rem; scroll-margin-top: 1.3rem; }
     h2 { font-size: 2rem; line-height: 1.2; }
     article { display: grid; grid-template-columns: minmax(8.8rem, 1fr) minmax(0, 3.5fr); gap: 1.6rem; padding-block: 1.65rem; }
@@ -52,7 +53,7 @@
       :root { background: white; }
       nav { display: none; }
       header, section { padding-block: 1rem; }
-      h1 { font-size: 3rem; }
+      .name { font-size: 3rem; }
       article { break-inside: avoid; }
     }
   </style>
@@ -65,7 +66,8 @@
   </nav>
   <main>
     <header>
-      <h1>Liangzhou Chen</h1>
+      <h1 lang="zh-CN">个人主页</h1>
+      <p class="name">Liangzhou Chen</p>
       <p>I study multi-label learning. My work asks how relationships among labels can help us select the most informative features.</p>
     </header>
     <section id="publications" aria-labelledby="pub-heading">
